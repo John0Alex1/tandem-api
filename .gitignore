@@ -1,0 +1,12 @@
+.env
+.env.local
+.env.staging
+.env.production
+
+*.exe
+*.out
+/bin/
+
+.DS_Store
+
+.claude/
