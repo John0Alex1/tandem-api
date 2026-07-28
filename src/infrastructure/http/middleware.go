@@ -3,13 +3,12 @@ package infrastructure
 import (
 	"strings"
 
-	common "tandem-api/src/common/auth"
-
 	"github.com/gofiber/fiber/v2"
 )
 
-// AuthMiddleware valida el JWT. La comprobación de que el usuario esté activo
-// se hace en el login; un token ya emitido sigue siendo válido hasta que expire.
+// AuthMiddleware extrae el token Bearer de la petición. La verificación del
+// token está pendiente de implementarse con Firebase Auth; hasta entonces el
+// middleware rechaza toda ruta protegida en lugar de dejarla pasar.
 type AuthMiddleware struct{}
 
 func NewAuthMiddleware() *AuthMiddleware {
@@ -31,13 +30,7 @@ func (m *AuthMiddleware) Handle(c *fiber.Ctx) error {
 		return unauthorized(c, "Token should be in 'Bearer <token>' format")
 	}
 
-	claims, err := common.ValidateToken(parts[1])
-	if err != nil {
-		return unauthorized(c, "Token inválido o expirado")
-	}
-
-	// Almacenar los claims en el contexto para los manejadores siguientes.
-	c.Locals("claims", claims)
-
-	return c.Next()
+	// TODO: verificar parts[1] con Firebase Auth y guardar el usuario en
+	// c.Locals antes de llamar a c.Next().
+	return unauthorized(c, "Autenticación no disponible")
 }

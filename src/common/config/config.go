@@ -4,8 +4,6 @@ import (
 	"fmt"
 	"os"
 
-	jwtauth "tandem-api/src/common/auth"
-
 	"github.com/joho/godotenv"
 )
 
@@ -33,8 +31,6 @@ func NewConfig() *Config {
 	if err := godotenv.Load(".env"); err != nil {
 		fmt.Println("No .env file found, using environment variables")
 	}
-
-	jwtauth.InitJWT()
 
 	return &Config{
 		App: &ConfigApp{Port: os.Getenv("HTTP_PORT")},
