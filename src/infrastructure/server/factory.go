@@ -4,6 +4,7 @@ import (
 	config "tandem-api/src/common/config"
 	result "tandem-api/src/common/response"
 	types "tandem-api/src/common/types"
+	firebase "tandem-api/src/infrastructure/auth"
 	db "tandem-api/src/infrastructure/db/adapter"
 	middleware "tandem-api/src/infrastructure/http"
 
@@ -20,6 +21,7 @@ func (ps *ProvidersStore) Init() {
 		fx.Provide(result.NewResult),
 		fx.Provide(config.NewConfig),
 		fx.Provide(db.NewDBConnection),
+		fx.Provide(firebase.NewFirebaseAuthClient),
 		fx.Provide(middleware.NewAuthMiddleware),
 	}
 }

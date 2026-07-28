@@ -20,9 +20,16 @@ type ConfigApp struct {
 	Port string
 }
 
+type ConfigFirebase struct {
+	ProjectID,
+	CredentialsFile,
+	CredentialsJSON string
+}
+
 type Config struct {
-	App *ConfigApp
-	DB  *ConfigDB
+	App      *ConfigApp
+	DB       *ConfigDB
+	Firebase *ConfigFirebase
 }
 
 func NewConfig() *Config {
@@ -41,6 +48,11 @@ func NewConfig() *Config {
 			SSLMode:  os.Getenv("DB_SSLMODE"),
 			Dbname:   os.Getenv("DB_NAME"),
 			Port:     os.Getenv("DB_PORT"),
+		},
+		Firebase: &ConfigFirebase{
+			ProjectID:       os.Getenv("FIREBASE_PROJECT_ID"),
+			CredentialsFile: os.Getenv("FIREBASE_CREDENTIALS_FILE"),
+			CredentialsJSON: os.Getenv("FIREBASE_CREDENTIALS_JSON"),
 		},
 	}
 }

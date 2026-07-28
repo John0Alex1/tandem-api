@@ -3,6 +3,10 @@
 .env.staging
 .env.production
 
+# Credenciales de service account de Firebase/GCP
+*-service-account.json
+firebase-adminsdk-*.json
+
 *.exe
 *.out
 /bin/
