@@ -24,28 +24,25 @@ func NewAuthMiddleware(client *auth.Client) *AuthMiddleware {
 	return &AuthMiddleware{client: client}
 }
 
-func unauthorized(c *fiber.Ctx, msg string) error {
-	return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{"error": msg})
+// Devuelve un *fiber.Error para que el errorHandler use el envelope comun.
+func unauthorized(msg string) error {
+	return fiber.NewError(fiber.StatusUnauthorized, msg)
 }
 
 func (m *AuthMiddleware) Handle(c *fiber.Ctx) error {
 	header := c.Get("Authorization")
 	if header == "" {
-		return unauthorized(c, "Missing token")
+		return unauthorized("falta el token de autenticacion")
 	}
 
 	parts := strings.SplitN(header, " ", 2) // Dividir solo en el primer espacio
 	if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
-		return unauthorized(c, "Token should be in 'Bearer <token>' format")
+		return unauthorized("el token debe tener el formato 'Bearer <token>'")
 	}
 
-	// VerifyIDToken valida firma, emisor, audiencia y expiración con las claves
-	// públicas de Google, que el SDK cachea; no hay llamada de red por petición.
 	token, err := m.client.VerifyIDToken(c.UserContext(), parts[1])
 	if err != nil {
-		// El detalle del error puede indicar por qué falló la firma, así que no
-		// se expone al cliente.
-		return unauthorized(c, "Invalid token")
+		return unauthorized("token no valido o expirado")
 	}
 
 	c.Locals(LocalsUserID, token.UID)
