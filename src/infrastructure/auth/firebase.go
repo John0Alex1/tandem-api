@@ -12,17 +12,6 @@ import (
 	"google.golang.org/api/option"
 )
 
-// NewFirebaseAuthClient construye el cliente de Firebase Auth usado para
-// verificar los ID tokens que llegan en las peticiones.
-//
-// La credencial se resuelve en este orden:
-//  1. FIREBASE_CREDENTIALS_JSON: el JSON de la service account en la variable.
-//  2. FIREBASE_CREDENTIALS_FILE: la ruta al fichero JSON descargado.
-//  3. Application Default Credentials (útil en Cloud Run / GCE, donde la
-//     identidad del servicio ya está disponible sin fichero).
-//
-// Un fallo aquí aborta el arranque de fx: sin verificación de tokens toda ruta
-// protegida quedaría inservible, así que es preferible fallar rápido y visible.
 func NewFirebaseAuthClient(cfg *config.Config) (*auth.Client, error) {
 	fb := cfg.Firebase
 	if fb == nil || fb.ProjectID == "" {
